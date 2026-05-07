@@ -1,6 +1,8 @@
 # LLM-Guided Robotic Block Construction
 
-An AIR5021 final project that connects large language model planning, visual perception, MoveIt motion planning, and a real Sagittarius robotic arm to build block structures from natural language commands.
+An AIR 5051 final project that connects large language model planning, visual perception, MoveIt motion planning, and a real Sagittarius robotic arm to build block structures from natural language commands.
+
+> Course repository naming rule: when publishing this project on GitHub, use `AIR 5051 (2026)-Team[Number]-FinalProject` and keep the repository public.
 
 Instead of running a fixed pick-and-place script, the system accepts task descriptions such as:
 
@@ -48,6 +50,7 @@ The system is intentionally split into planning, validation, perception, and exe
 - Bilingual Demo Director monitor showing construction blueprint, current phase, candidate IDs, selected pick points, and natural-language captions.
 - Real-arm execution through ROS, MoveIt, and a Sagittarius arm hardware stack.
 - Deployment support for both single-lab-computer operation and dual-machine ROS communication.
+- No Qualcomm device code is required for this project.
 
 ## Visual Perception and Monitor
 
@@ -113,7 +116,7 @@ These strategies were tuned on real hardware rather than only in simulation.
 The main ROS package is:
 
 ```text
-ros_ws/src/sagittarius_arm_ros/sagittarius_language_control_remote
+src/sagittarius_arm_ros/sagittarius_language_control_remote
 ```
 
 Important files:
@@ -171,30 +174,31 @@ Private LLM credentials are not included in this repository.
 Create a local configuration file from the example:
 
 ```bash
-cp config/llm.local.example.json config/llm.local.json
+cp src/sagittarius_arm_ros/sagittarius_language_control_remote/config/llm.local.example.json \
+  src/sagittarius_arm_ros/sagittarius_language_control_remote/config/llm.local.json
 ```
 
 Then fill in the local endpoint and API key. The real `llm.local.json` file is ignored by Git.
 
-## Repository Contents
+## Repository Structure
+
+The repository follows the course submission structure:
 
 ```text
 .
-├── docs/
-│   ├── media/        # Screenshots and GIFs used for project explanation
-│   ├── report/       # Final report and QA PDF
-│   └── slides/       # Bilingual speaker notes
-└── ros_ws/
-    └── src/
-        └── sagittarius_arm_ros/
-            └── sagittarius_language_control_remote/
-                ├── config/
-                ├── launch/
-                ├── scripts/
-                └── src/
+|-- src/
+|   `-- sagittarius_arm_ros/
+|       `-- sagittarius_language_control_remote/
+|           |-- config/
+|           |-- launch/
+|           |-- scripts/
+|           `-- src/
+`-- docs/
+    |-- media/        # Screenshots and GIFs used for project explanation
+    |-- report/       # Report PDF/DOCX and supplementary material
+    `-- slides/       # Speaker notes and presentation material
 ```
 
 ## Notes for Reviewers
 
 This repository is curated for code review and project explanation. It intentionally excludes private credentials, catkin build artifacts, Python caches, and raw full-resolution demo videos. The included images and GIFs are lightweight evidence of the real hardware behavior, while the full presentation/report files are provided under `docs/`.
-

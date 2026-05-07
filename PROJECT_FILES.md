@@ -1,10 +1,16 @@
 # Curated Project File List
 
-This folder is a cleaned Git-ready copy of the LLM robotic block construction project.
+This repository is a cleaned GitHub-ready copy of the LLM robotic block construction project.
+
+## Course Structure
+
+- `/src`: source code for the ROS/MoveIt/LLM robotic construction system.
+- `/docs`: report PDF/DOCX, speaker notes, screenshots, and supplementary visual material.
+- `/Qualcomm device code`: not applicable to this project.
 
 ## Included
 
-- `ros_ws/src/sagittarius_arm_ros/sagittarius_language_control_remote/`
+- `src/sagittarius_arm_ros/sagittarius_language_control_remote/`
   - ROS package metadata: `CMakeLists.txt`, `package.xml`, `setup.py`
   - Launch files for lab host and controller runtime
   - Runtime scripts for LLM planning, safe R-slot execution, monitor overlay, MCP bridge, pose tools, and calibration

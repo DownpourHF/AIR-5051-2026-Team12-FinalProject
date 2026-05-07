@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+"""Deterministic safe executor for R-slot robotic block construction.
+
+The LLM entry point writes a validated target list, but this script owns the
+hardware-facing workflow: observe the R slot, filter visual candidates, plan
+MoveIt motions, grasp one block, place it, and repeat.  It is deliberately
+conservative so that a bad visual frame or an invalid LLM plan cannot become a
+blind real-arm command.
+"""
 
 from __future__ import annotations
 

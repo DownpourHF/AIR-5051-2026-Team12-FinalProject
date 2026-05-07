@@ -1,14 +1,21 @@
+"""Demo Director helpers for live explanation and presentation overlays.
+
+The execution scripts write a small runtime-state JSON file.  The monitor reads
+that state and uses this module to display bilingual captions, construction
+blueprints, plan rationales, refill prompts, and optional TTS narration.
+"""
+
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Mapping, Optional, Sequence
+from typing import Any, Dict, Mapping, Optional, Sequence
 
 
 PHASE_CAPTIONS = {
+    # English is used for TTS; Chinese is displayed on the monitor.
     "r_slot.initialized": ("Preparing the build plan", "正在准备搭建计划"),
     "r_slot.target_started": ("Starting the next placement target", "正在开始下一个放置目标"),
     "r_slot.observing": ("Observing the R slot", "正在观察 R 区"),
@@ -31,7 +38,18 @@ PHASE_CAPTIONS = {
 }
 
 
+COLOR_ALIASES = {
+    "red": ("red", "红", "红色"),
+    "green": ("green", "绿", "绿色"),
+    "blue": ("blue", "蓝", "蓝色"),
+}
+
+
+DEFAULT_TTS_COMMAND = ["spd-say", "-l", "en", "-t", "female2", "-r", "-20", "-p", "8", "-i", "0"]
+
+
 def parse_bool_flag(value: Any) -> bool:
+    """Parse ROS/CLI-style boolean values such as true, yes, 1, and on."""
     if isinstance(value, bool):
         return value
     if value is None:
@@ -40,6 +58,7 @@ def parse_bool_flag(value: Any) -> bool:
 
 
 def caption_for_phase(phase: str, *, fallback_step: Optional[str] = None) -> Dict[str, str]:
+    """Return bilingual monitor captions for a runtime phase string."""
     english, chinese = PHASE_CAPTIONS.get(str(phase), ("Running the safe executor", "正在运行安全执行器"))
     if fallback_step:
         english = "%s: %s" % (english, fallback_step)
@@ -48,6 +67,7 @@ def caption_for_phase(phase: str, *, fallback_step: Optional[str] = None) -> Dic
 
 
 def blueprint_from_safe_plan(plan: Mapping[str, Any]) -> Dict[str, Any]:
+    """Summarize an executable safe plan for monitor display."""
     targets = list(plan.get("targets") or [])
     layer_counts: Dict[int, int] = {}
     for target in targets:
@@ -73,6 +93,7 @@ def blueprint_from_safe_plan(plan: Mapping[str, Any]) -> Dict[str, Any]:
 
 
 def default_plan_rationale(plan: Mapping[str, Any]) -> str:
+    """Generate a short explanation when the LLM does not provide one."""
     blueprint = blueprint_from_safe_plan(plan)
     layers = ", ".join("L%s:%s" % (item["layer"], item["blocks"]) for item in blueprint["layer_counts"])
     return "I chose a safe supported structure with %d blocks (%s), so every upper block has support." % (
@@ -82,6 +103,7 @@ def default_plan_rationale(plan: Mapping[str, Any]) -> str:
 
 
 def session_path(cache_dir: str, session_id: str) -> Path:
+    """Return the local JSON path used to remember short multi-turn demo context."""
     safe_id = "".join(ch if ch.isalnum() or ch in ("-", "_") else "_" for ch in str(session_id or "default"))
     return Path(cache_dir).expanduser() / "director_sessions" / ("%s.json" % safe_id)
 
@@ -102,6 +124,7 @@ def save_director_session(cache_dir: str, session_id: str, payload: Mapping[str,
 
 
 def merge_goal_with_session(goal: str, previous: Mapping[str, Any]) -> str:
+    """Apply short follow-up instructions to the previous natural-language goal."""
     clean_goal = str(goal or "").strip()
     if not previous:
         return clean_goal
@@ -115,6 +138,7 @@ def merge_goal_with_session(goal: str, previous: Mapping[str, Any]) -> str:
 
 
 def template_spec_from_goal(goal: str) -> Optional[Dict[str, Any]]:
+    """Map common demo phrases to safe structure templates before calling the LLM."""
     text = str(goal or "").lower()
     if "2x2" in text or "platform" in text or "平台" in text:
         return {
@@ -195,13 +219,6 @@ def template_spec_from_goal(goal: str) -> Optional[Dict[str, Any]]:
     return None
 
 
-COLOR_ALIASES = {
-    "red": ("red", "红", "红色"),
-    "green": ("green", "绿", "绿色"),
-    "blue": ("blue", "蓝", "蓝色"),
-}
-
-
 def _mentioned_color(text: str) -> Optional[str]:
     for color, aliases in COLOR_ALIASES.items():
         if any(alias in text for alias in aliases):
@@ -225,6 +242,7 @@ def _role_color(text: str, role_keywords: Sequence[str]) -> Optional[str]:
 
 
 def apply_color_semantics(spec: Dict[str, Any], goal: str) -> Dict[str, Any]:
+    """Attach required_color constraints inferred from natural-language roles."""
     text = str(goal or "").lower()
     targets = list(spec.get("targets") or spec.get("blocks") or [])
     if not targets:
@@ -254,10 +272,8 @@ def apply_color_semantics(spec: Dict[str, Any], goal: str) -> Dict[str, Any]:
     return spec
 
 
-DEFAULT_TTS_COMMAND = ["spd-say", "-l", "en", "-t", "female2", "-r", "-20", "-p", "8", "-i", "0"]
-
-
 def speak_text(text: str, *, enabled: bool = False, command=None) -> Optional[int]:
+    """Speak a short English caption with local TTS when enabled."""
     if not enabled or not text:
         return None
     command_parts = list(command) if isinstance(command, (list, tuple)) else [str(command or DEFAULT_TTS_COMMAND[0])]
@@ -268,3 +284,4 @@ def speak_text(text: str, *, enabled: bool = False, command=None) -> Optional[in
     except OSError:
         return None
     return int(time.time() * 1000)
+

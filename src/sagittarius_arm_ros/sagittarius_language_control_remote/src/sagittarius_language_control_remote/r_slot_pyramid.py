@@ -1,3 +1,10 @@
+"""Geometry and candidate-selection helpers for the R-slot executor.
+
+These functions are kept separate from the ROS script so they can be unit
+tested without hardware.  They generate safe target layouts, apply visual
+calibration, filter unreachable candidates, and compute grasp/release heights.
+"""
+
 from __future__ import annotations
 
 import math
@@ -20,6 +27,7 @@ def pyramid_targets(
     bottom_z: float,
     layer_height: float,
 ) -> List[Dict[str, object]]:
+    """Return the default two-bottom-one-top pyramid target list."""
     return [
         {"label": "bottom_left", "xy": (float(origin_x), float(origin_y)), "z": float(bottom_z), "layer": 0},
         {
@@ -64,6 +72,7 @@ def pyramid_3_4_2_1_targets(
     bottom_z: float,
     layer_height: float,
 ) -> List[Dict[str, object]]:
+    """Return the final-demo three-layer target layout: 4 bottom, 2 middle, 1 top."""
     x0 = float(origin_x)
     y0 = float(origin_y)
     step = float(cell_size)

@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+"""LLM front-end for the physical R-slot block-building demo.
+
+This script converts a natural-language build request into a constrained JSON
+plan, validates that the plan is safe for the real arm, and then delegates all
+motion to ``sagittarius_remote_r_slot_pyramid.py``.  The separation is
+intentional: the LLM may decide the structure, but only the deterministic safe
+executor is allowed to command MoveIt.
+"""
 
 from __future__ import annotations
 
@@ -37,6 +45,8 @@ from sagittarius_language_control_remote.settings import load_config
 
 
 SAFE_GOAL_SUFFIX = (
+    # The suffix keeps the LLM inside the executor's supported safety model:
+    # bounded block count, grid targets, and no unsupported upper-layer blocks.
     " Plan a safe R-slot structure using at most 10 blocks. "
     "Use grid row/col/layer targets. Do not create floating blocks, bridges, or unsupported geometry. "
     "Every target above layer 0 must have a target at the same row and col on the layer below, placed earlier."

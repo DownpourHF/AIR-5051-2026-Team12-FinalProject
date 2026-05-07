@@ -1,3 +1,11 @@
+"""Validation utilities for LLM-generated block construction plans.
+
+The planner accepts flexible JSON-like output from an LLM, but the real robot
+needs a strict, bounded representation.  This module checks colors, placement
+order, source slot, grid coordinates, and support constraints before any plan
+is passed to the motion executor.
+"""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -95,6 +103,12 @@ def validate_safe_structure_spec(
     grid: Mapping[str, object],
     max_blocks: int = MAX_SAFE_STRUCTURE_BLOCKS,
 ) -> SafeStructurePlan:
+    """Convert an LLM structure specification into a safe executable plan.
+
+    Safety checks here are intentionally geometry-level rather than language
+    level: source slot must be R, colors must be supported, targets must be
+    unique, and upper-layer blocks must have support below them.
+    """
     targets = _targets_from_spec(spec)
     if not targets:
         raise ValueError("LLM plan must contain at least one target")
