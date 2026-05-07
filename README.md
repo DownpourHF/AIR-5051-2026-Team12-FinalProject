@@ -12,6 +12,12 @@ The LLM generates a structured construction plan, the safety executor verifies t
 
 ## Demo Preview
 
+### Complete Physical Demo Video
+
+The full physical demonstration video is included in the repository:
+
+[Watch/download final_demo.mp4](docs/media/final_demo.mp4)
+
 ### Dense Placement With Upper-Edge Grasping
 
 Upper-edge grasping reduces side clearance requirements and helps place blocks closer together.
@@ -194,11 +200,10 @@ The repository follows the course submission structure:
 |           |-- scripts/
 |           `-- src/
 `-- docs/
-    |-- media/        # Screenshots, GIFs, and GIF poster frames
+    |-- media/        # Final demo video, screenshots, GIFs, and GIF poster frames
     |-- report/       # Team12_FinalReport.pdf and editable DOCX source
-    `-- slides/       # Speaker notes and presentation material
 ```
 
 ## Notes for Reviewers
 
-This repository is curated for code review and project explanation. It intentionally excludes private credentials, catkin build artifacts, Python caches, and raw full-resolution demo videos. The required final report PDF is `docs/report/Team12_FinalReport.pdf`. The included images and GIFs are lightweight evidence of the real hardware behavior.
+This repository is curated for code review and project explanation. It intentionally excludes private credentials, catkin build artifacts, Python caches, and raw uncompressed videos. The required final report PDF is `docs/report/Team12_FinalReport.pdf`. The complete compressed physical demo is provided as `docs/media/final_demo.mp4`, with additional screenshots and GIFs as lightweight evidence.

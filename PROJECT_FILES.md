@@ -19,15 +19,14 @@ This repository is a cleaned GitHub-ready copy of the LLM robotic block construc
 - `docs/report/`
   - Required final report PDF: `Team12_FinalReport.pdf`
   - Editable report source: `Team12_FinalReport.docx`
-- `docs/slides/`
-  - Bilingual speaker notes
 - `docs/media/`
+  - Complete compressed demo video: `final_demo.mp4`
   - Lightweight screenshots, GIFs, and GIF poster frames for visual evidence
 
 ## Excluded
 
 - `config/llm.local.json`, because it may contain local API keys or private endpoint settings.
-- Raw or compressed full demo videos, because they are too large for a normal Git submission.
+- Raw uncompressed demo videos, because they are too large for a normal Git submission.
 - Catkin build outputs: `build/`, `devel/`, `install/`.
 - Python caches and runtime state files.
 - Temporary QA pages, old PPT versions, and editor temporary files.

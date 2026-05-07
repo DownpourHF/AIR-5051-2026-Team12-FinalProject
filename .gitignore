@@ -29,6 +29,7 @@ logs/
 *.avi
 *.mkv
 *.zip
+!docs/media/final_demo.mp4
 
 # Office/editor temporary files
 ~$*
