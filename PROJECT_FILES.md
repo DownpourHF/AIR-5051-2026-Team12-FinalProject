@@ -17,11 +17,12 @@ This repository is a cleaned GitHub-ready copy of the LLM robotic block construc
   - Python source modules and unit tests
   - Shareable configuration files, including `llm.local.example.json`
 - `docs/report/`
-  - Final project report and QA PDF
+  - Required final report PDF: `Team12_FinalReport.pdf`
+  - Editable report source: `Team12_FinalReport.docx`
 - `docs/slides/`
   - Bilingual speaker notes
 - `docs/media/`
-  - Lightweight screenshots and GIFs for visual evidence
+  - Lightweight screenshots, GIFs, and GIF poster frames for visual evidence
 
 ## Excluded
 
@@ -34,4 +35,3 @@ This repository is a cleaned GitHub-ready copy of the LLM robotic block construc
 ## Rationale
 
 The repository keeps the parts needed to understand, build, review, and reproduce the LLM block-construction system, while avoiding private credentials and large generated media.
-

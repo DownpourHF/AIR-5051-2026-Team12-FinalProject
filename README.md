@@ -194,11 +194,11 @@ The repository follows the course submission structure:
 |           |-- scripts/
 |           `-- src/
 `-- docs/
-    |-- media/        # Screenshots and GIFs used for project explanation
-    |-- report/       # Report PDF/DOCX and supplementary material
+    |-- media/        # Screenshots, GIFs, and GIF poster frames
+    |-- report/       # Team12_FinalReport.pdf and editable DOCX source
     `-- slides/       # Speaker notes and presentation material
 ```
 
 ## Notes for Reviewers
 
-This repository is curated for code review and project explanation. It intentionally excludes private credentials, catkin build artifacts, Python caches, and raw full-resolution demo videos. The included images and GIFs are lightweight evidence of the real hardware behavior, while the full presentation/report files are provided under `docs/`.
+This repository is curated for code review and project explanation. It intentionally excludes private credentials, catkin build artifacts, Python caches, and raw full-resolution demo videos. The required final report PDF is `docs/report/Team12_FinalReport.pdf`. The included images and GIFs are lightweight evidence of the real hardware behavior.
