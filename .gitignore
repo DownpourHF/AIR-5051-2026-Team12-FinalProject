@@ -28,10 +28,10 @@ logs/
 *.wmv
 *.avi
 *.mkv
+*.zip
 
 # Office/editor temporary files
 ~$*
 *.tmp
 .DS_Store
 Thumbs.db
-
