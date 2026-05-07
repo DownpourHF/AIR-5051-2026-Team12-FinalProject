@@ -2,7 +2,7 @@
 
 An AIR 5051 final project that connects large language model planning, visual perception, MoveIt motion planning, and a real Sagittarius robotic arm to build block structures from natural language commands.
 
-> Course repository naming rule: when publishing this project on GitHub, use `AIR 5051 (2026)-Team[Number]-FinalProject` and keep the repository public.
+> Course repository naming rule: publish this project as `AIR 5051 (2026)-Team12-FinalProject` and keep the repository public.
 
 Instead of running a fixed pick-and-place script, the system accepts task descriptions such as:
 
