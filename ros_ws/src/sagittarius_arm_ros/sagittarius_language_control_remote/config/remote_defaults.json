@@ -1,0 +1,364 @@
+{
+  "protocol_version": "2025-03-26",
+  "server_name": "sagittarius-language-control-remote",
+  "server_version": "0.1.0",
+  "backend_mode": "ros",
+  "robot_name": "sgr532",
+  "image_topic": "/usb_cam/image_raw",
+  "cache_dir": "~/.cache/sagittarius_language_control_remote",
+  "deployment": {
+    "mode": "remote_ros",
+    "role": "controller_vm"
+  },
+  "workspace": {
+    "max_rows": 4,
+    "max_cols": 4,
+    "max_layers": 4
+  },
+  "grid": {
+    "origin_world": [
+      0.18,
+      0.0,
+      0.02
+    ],
+    "cell_size": 0.05,
+    "layer_height": 0.04
+  },
+  "retry_policy": {
+    "pick_retries": 2,
+    "repair_retries_per_target": 2,
+    "global_failures": 3
+  },
+  "execution": {
+    "pre_pick_pose": "observe_workspace_wide",
+    "post_place_observe_pose": "observe_left",
+    "reobserve_before_retry": true
+  },
+  "selection": {
+    "exclude_target_zone": true,
+    "target_zone_margin": 0.03,
+    "blacklist_failed_blocks": true,
+    "target_zone_cols": 2,
+    "target_zone_rows": 1,
+    "source_zone_edge_margin": 0.01
+  },
+  "monitor": {
+    "enabled": false,
+    "window_name": "Sagittarius Remote Camera Monitor",
+    "window_width": 1280,
+    "window_height": 900,
+    "refresh_hz": 10,
+    "draw_detections": true,
+    "draw_target_zone": false,
+    "draw_source_zone": false,
+    "draw_build_zone": false,
+    "draw_area_slots": false,
+    "draw_place_target_overlay": false,
+    "area_slot_names": [
+      "R"
+    ],
+    "area_slot_calibration_margin": 0.02,
+    "draw_candidate_reasons": true,
+    "draw_runtime_state": true,
+    "save_frames": false,
+    "save_dir": "~/.cache/sagittarius_language_control_remote/monitor_frames"
+  },
+  "named_poses": {
+    "home": {
+      "mode": "named",
+      "name": "home"
+    },
+    "sleep": {
+      "mode": "named",
+      "name": "sleep"
+    },
+    "observe_workspace_wide": {
+      "mode": "xyz_rpy",
+      "pos_x": 0.18,
+      "pos_y": -0.02,
+      "pos_z": 0.22,
+      "pos_roll": 0.0,
+      "pos_pitch": 1.22,
+      "pos_yaw": 0.0
+    },
+    "search": {
+      "mode": "xyz_rpy",
+      "pos_x": 0.2,
+      "pos_y": 0.0,
+      "pos_z": 0.15,
+      "pos_roll": 0.0,
+      "pos_pitch": 1.57,
+      "pos_yaw": 0.0
+    },
+    "observe_left": {
+      "mode": "xyz_rpy",
+      "pos_x": 0.2,
+      "pos_y": -0.1,
+      "pos_z": 0.11,
+      "pos_roll": 0.0,
+      "pos_pitch": 0.785,
+      "pos_yaw": -1.57
+    },
+    "observe_right": {
+      "mode": "xyz_rpy",
+      "pos_x": 0.2,
+      "pos_y": 0.1,
+      "pos_z": 0.11,
+      "pos_roll": 0.0,
+      "pos_pitch": 0.785,
+      "pos_yaw": 1.57
+    },
+    "observe_R": {
+      "mode": "xyz_rpy",
+      "pos_x": 0.003,
+      "pos_y": 0.123,
+      "pos_z": 0.216,
+      "pos_roll": -1.781,
+      "pos_pitch": 1.492,
+      "pos_yaw": -0.216
+    }
+  },
+  "motion": {
+    "pick_contact_z": 0.01,
+    "place_contact_offset_z": 0.0,
+    "detect_approach_pose": "observe_workspace_wide",
+    "verify_pose": "observe_left",
+    "place_retry_limit": 1,
+    "pick_z": 0.01,
+    "place_z": 0.02,
+    "default_pitch": 1.57,
+    "default_yaw": 0.0
+  },
+  "vision": {
+    "vision_config_path": "../sagittarius_perception/sagittarius_object_color_detector/config/vision_config.yaml",
+    "minimum_contour_area": 900,
+    "confidence_floor": 0.35,
+    "deduplicate": {
+      "enabled": true,
+      "center_distance_px": 22,
+      "color_score_margin": 0.08,
+      "debug_annotations": true
+    },
+    "stability": {
+      "required_frames": 3,
+      "max_image_delta_px": 8,
+      "max_world_delta_m": 0.01,
+      "max_wait_cycles": 5
+    }
+  },
+  "zones": {
+    "source_zone": {
+      "enabled": true,
+      "x_min": 0.26,
+      "x_max": 0.35,
+      "y_min": -0.16,
+      "y_max": -0.05
+    }
+  },
+  "area_slots": {
+    "enabled": true,
+    "allow_fixed_source_fallback": true,
+    "source_slots": [
+      "L",
+      "R"
+    ],
+    "build_slots": [
+      "tmp"
+    ],
+    "notes": "R/L/tmp are seeded from sdk_sagittarius_arm/scripts/switchAB.py after field relabeling: legacy A is physical R, legacy B is physical L. A/B aliases are kept for compatibility.",
+    "slots": {
+      "R": {
+        "mode": "xyz_rpy",
+        "kind": "source",
+        "label": "physical R area",
+        "pos_x": 0.05,
+        "pos_y": 0.15,
+        "pos_z": 0.17,
+        "pick_z": 0.09,
+        "place_z": 0.1,
+        "pos_roll": 0.0,
+        "pos_pitch": 1.57079632679,
+        "pos_yaw": 0.0,
+        "observe_pose_name": "observe_R",
+        "observe_pose": {
+          "mode": "xyz_rpy",
+          "pos_x": 0.003,
+          "pos_y": 0.123,
+          "pos_z": 0.216,
+          "pos_roll": -1.781,
+          "pos_pitch": 1.492,
+          "pos_yaw": -0.216
+        },
+        "visual_calibration": {
+          "mode": "image_to_world_affine",
+          "samples": [
+            {
+              "image_xy": [
+                158.5,
+                404.5
+              ],
+              "world_xy": [
+                -0.02,
+                0.14
+              ]
+            },
+            {
+              "image_xy": [
+                521.5,
+                399.99993896484375
+              ],
+              "world_xy": [
+                0.08,
+                0.14
+              ]
+            },
+            {
+              "image_xy": [
+                160.5,
+                83.5
+              ],
+              "world_xy": [
+                -0.02,
+                0.24
+              ]
+            },
+            {
+              "image_xy": [
+                499.5,
+                14.5
+              ],
+              "world_xy": [
+                0.08,
+                0.24
+              ]
+            },
+            {
+              "image_xy": [
+                283.6094055175781,
+                232.31434631347656
+              ],
+              "world_xy": [
+                0.03,
+                0.19
+              ]
+            }
+          ],
+          "affine": [
+            [
+              0.0002789188406825617,
+              -8.597235487070759e-06,
+              -0.05861979749272731
+            ],
+            [
+              -2.8585799253323513e-05,
+              -0.0002797657623607758,
+              0.2627788712381444
+            ]
+          ]
+        }
+      },
+      "L": {
+        "mode": "xyz_rpy",
+        "kind": "source",
+        "label": "physical L area",
+        "pos_x": 0.05,
+        "pos_y": -0.15,
+        "pos_z": 0.17,
+        "pick_z": 0.09,
+        "place_z": 0.1,
+        "pos_roll": 0.0,
+        "pos_pitch": 1.57079632679,
+        "pos_yaw": 0.0
+      },
+      "A": {
+        "mode": "xyz_rpy",
+        "kind": "legacy_alias",
+        "label": "legacy A alias for physical R area",
+        "pos_x": 0.05,
+        "pos_y": 0.15,
+        "pos_z": 0.17,
+        "pick_z": 0.09,
+        "place_z": 0.1,
+        "pos_roll": 0.0,
+        "pos_pitch": 1.57079632679,
+        "pos_yaw": 0.0
+      },
+      "B": {
+        "mode": "xyz_rpy",
+        "kind": "legacy_alias",
+        "label": "legacy B alias for physical L area",
+        "pos_x": 0.05,
+        "pos_y": -0.15,
+        "pos_z": 0.17,
+        "pick_z": 0.09,
+        "place_z": 0.1,
+        "pos_roll": 0.0,
+        "pos_pitch": 1.57079632679,
+        "pos_yaw": 0.0
+      },
+      "tmp": {
+        "mode": "xyz_rpy",
+        "kind": "temporary",
+        "label": "legacy temporary area",
+        "pos_x": 0.18,
+        "pos_y": 0.0,
+        "pos_z": 0.17,
+        "pick_z": 0.09,
+        "place_z": 0.1,
+        "pos_roll": 0.0,
+        "pos_pitch": 1.57079632679,
+        "pos_yaw": 0.0
+      }
+    }
+  },
+  "mock_inventory": [
+    {
+      "block_id": "mock-red-1",
+      "color": "red",
+      "world_xy": [
+        0.28,
+        -0.14
+      ]
+    },
+    {
+      "block_id": "mock-blue-1",
+      "color": "blue",
+      "world_xy": [
+        0.3,
+        -0.12
+      ]
+    },
+    {
+      "block_id": "mock-green-1",
+      "color": "green",
+      "world_xy": [
+        0.32,
+        -0.1
+      ]
+    },
+    {
+      "block_id": "mock-red-2",
+      "color": "red",
+      "world_xy": [
+        0.33,
+        -0.08
+      ]
+    },
+    {
+      "block_id": "mock-blue-2",
+      "color": "blue",
+      "world_xy": [
+        0.29,
+        -0.07
+      ]
+    },
+    {
+      "block_id": "mock-green-2",
+      "color": "green",
+      "world_xy": [
+        0.31,
+        -0.15
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "active_recommended_profile": "two_stage_release",
+  "profiles": {
+    "two_stage_release": {
+      "display_name": "Two-stage release",
+      "field_note": "Verified for dense Y-adjacent placement. Pick/place at z=0.090, partial release, return to approach, then fully open.",
+      "args": {
+        "pick_style": "vertical",
+        "grasp_profile": "center",
+        "vertical_pick_z": 0.09,
+        "vertical_grasp_z_bias": 0.0,
+        "bottom_place_z": 0.09,
+        "place_release_z_bias": 0.0,
+        "place_approach_clearance": 0.07,
+        "top_place_approach_clearance": 0.025,
+        "two_stage_release": true,
+        "release_partial_position": -0.016,
+        "release_lift_target": "approach",
+        "release_lift_dz": 0.01,
+        "release_partial_hold_sec": 0.4,
+        "pick_x_bias": -0.005,
+        "pick_y_bias": 0.0
+      }
+    },
+    "upper_edge_grasp": {
+      "display_name": "Upper-edge grasp",
+      "field_note": "Original high-side grasp demo profile. Use when stable holding is more important than dense collision avoidance.",
+      "args": {
+        "pick_style": "vertical",
+        "grasp_profile": "high_side",
+        "vertical_grasp_z_bias": 0.016,
+        "bottom_place_z": 0.114,
+        "place_release_z_bias": 0.0,
+        "place_approach_clearance": 0.025,
+        "two_stage_release": false,
+        "pick_x_bias": -0.005,
+        "pick_y_bias": 0.0
+      }
+    }
+  },
+  "example_commands": {
+    "two_stage_y_pair": "rosrun sagittarius_language_control_remote sagittarius_remote_r_slot_pyramid.py --motion-profile two_stage_release --layout pyramid3_4_2_1 --max-blocks 2 --min-initial-detections 1 --calibration-margin 0.02 --wait-for-refill true --required-color-timeout-sec 0 --recovery-retries 2 --director-state true --execute",
+    "upper_edge_final_demo": "rosrun sagittarius_language_control_remote sagittarius_remote_r_slot_pyramid.py --motion-profile upper_edge_grasp --layout llm_custom --plan-json /tmp/final_demo_color_pyramid_4_2_1.json --max-blocks 7 --min-initial-detections 1 --calibration-margin 0.02 --layer-height 0.04 --wait-for-refill true --required-color-timeout-sec 0 --recovery-retries 2 --director-state true --director-tts true --execute"
+  }
+}

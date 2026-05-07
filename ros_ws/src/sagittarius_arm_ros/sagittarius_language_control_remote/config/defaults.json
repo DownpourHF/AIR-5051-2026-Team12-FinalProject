@@ -1,0 +1,51 @@
+{
+  "protocol_version": "2025-03-26",
+  "server_name": "sagittarius-language-control",
+  "server_version": "0.1.0",
+  "backend_mode": "mock",
+  "robot_name": "sgr532",
+  "image_topic": "/usb_cam/image_raw",
+  "cache_dir": "~/.cache/sagittarius_language_control_remote",
+  "workspace": {
+    "max_rows": 4,
+    "max_cols": 4,
+    "max_layers": 4
+  },
+  "grid": {
+    "origin_world": [0.18, 0.0, 0.02],
+    "cell_size": 0.05,
+    "layer_height": 0.04
+  },
+  "retry_policy": {
+    "pick_retries": 2,
+    "repair_retries_per_target": 2,
+    "global_failures": 3
+  },
+  "named_poses": {
+    "home": {"mode": "named", "name": "home"},
+    "sleep": {"mode": "named", "name": "sleep"},
+    "search": {"mode": "xyz_rpy", "pos_x": 0.20, "pos_y": 0.0, "pos_z": 0.15, "pos_roll": 0.0, "pos_pitch": 1.57, "pos_yaw": 0.0},
+    "observe_left": {"mode": "xyz_rpy", "pos_x": 0.20, "pos_y": -0.10, "pos_z": 0.11, "pos_roll": 0.0, "pos_pitch": 0.785, "pos_yaw": -1.57},
+    "observe_right": {"mode": "xyz_rpy", "pos_x": 0.20, "pos_y": 0.10, "pos_z": 0.11, "pos_roll": 0.0, "pos_pitch": 0.785, "pos_yaw": 1.57}
+  },
+  "motion": {
+    "pick_z": 0.01,
+    "place_z": 0.02,
+    "default_pitch": 1.57,
+    "default_yaw": 0.0
+  },
+  "vision": {
+    "vision_config_path": "../sagittarius_perception/sagittarius_object_color_detector/config/vision_config.yaml",
+    "minimum_contour_area": 900,
+    "confidence_floor": 0.35
+  },
+  "mock_inventory": [
+    {"block_id": "mock-red-1", "color": "red", "world_xy": [0.10, -0.10]},
+    {"block_id": "mock-blue-1", "color": "blue", "world_xy": [0.12, -0.02]},
+    {"block_id": "mock-green-1", "color": "green", "world_xy": [0.14, 0.06]},
+    {"block_id": "mock-red-2", "color": "red", "world_xy": [0.16, 0.10]},
+    {"block_id": "mock-blue-2", "color": "blue", "world_xy": [0.18, -0.12]},
+    {"block_id": "mock-green-2", "color": "green", "world_xy": [0.20, 0.02]}
+  ]
+}
+

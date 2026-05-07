@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# ROS / catkin build artifacts
+build/
+devel/
+install/
+log/
+logs/
+.catkin_tools/
+*.bag
+
+# Local runtime state and private credentials
+.env
+*.key
+**/llm.local.json
+**/runtime_state.json
+**/director_session_*.json
+
+# Large raw media should stay outside normal Git history
+*.mp4
+*.mov
+*.wmv
+*.avi
+*.mkv
+
+# Office/editor temporary files
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+

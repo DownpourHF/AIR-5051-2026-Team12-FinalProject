@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "base_url": "https://api.openai.com/v1",
+  "api_key": "replace-with-your-api-key",
+  "model": "replace-with-your-chat-model",
+  "vision_model": "replace-with-your-vision-model-or-leave-empty"
+}

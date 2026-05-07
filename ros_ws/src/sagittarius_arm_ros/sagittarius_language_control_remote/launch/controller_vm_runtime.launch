@@ -1,0 +1,15 @@
+<launch>
+  <arg name="start_agent" default="false"/>
+  <arg name="start_monitor" default="false"/>
+  <arg name="monitor_verbose_overlay" default="true"/>
+  <arg name="monitor_static_overlays" default="false"/>
+  <arg name="monitor_save_frames" default="false"/>
+  <arg name="goal_text" default="build a 2 level pyramid"/>
+
+  <node pkg="sagittarius_language_control_remote" type="sagittarius_remote_mcp_server.py" name="sagittarius_remote_mcp_server" output="screen"/>
+
+  <node if="$(arg start_monitor)" pkg="sagittarius_language_control_remote" type="sagittarius_remote_camera_monitor.py" name="sagittarius_remote_camera_monitor" output="screen" args="--verbose-overlay $(arg monitor_verbose_overlay) --static-overlays $(arg monitor_static_overlays) --save-frames $(arg monitor_save_frames)"/>
+
+  <node if="$(arg start_agent)" pkg="sagittarius_language_control_remote" type="sagittarius_remote_agent_runtime.py" name="sagittarius_remote_agent_runtime" output="screen" args="$(arg goal_text)"/>
+</launch>
+
