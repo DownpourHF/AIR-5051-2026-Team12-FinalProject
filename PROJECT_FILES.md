@@ -2,7 +2,7 @@
 
 This repository is a cleaned GitHub-ready copy of the LLM robotic block construction project.
 
-Public repository URL: https://github.com/DownpourHF/AIR5021-2026-Team12-FinalProject
+Public repository URL: https://github.com/DownpourHF/AIR-5021-2026-Team12-FinalProject
 
 ## Course Structure
 

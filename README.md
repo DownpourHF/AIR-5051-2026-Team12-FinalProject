@@ -2,11 +2,11 @@
 
 An AIR5021 final project that connects large language model planning, visual perception, MoveIt motion planning, and a real Sagittarius robotic arm to build block structures from natural language commands.
 
-> Course repository naming rule: publish this project as `AIR5021-2026-Team12-FinalProject` and keep the repository public.
+> Course repository naming rule: publish this project as `AIR-5021-2026-Team12-FinalProject` and keep the repository public.
 
 Public GitHub repository:
 
-https://github.com/DownpourHF/AIR5021-2026-Team12-FinalProject
+https://github.com/DownpourHF/AIR-5021-2026-Team12-FinalProject
 
 Instead of running a fixed pick-and-place script, the system accepts task descriptions such as:
 
