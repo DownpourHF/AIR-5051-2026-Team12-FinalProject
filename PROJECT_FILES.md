@@ -2,6 +2,8 @@
 
 This repository is a cleaned GitHub-ready copy of the LLM robotic block construction project.
 
+Public repository URL: https://github.com/DownpourHF/AIR-5051-2026-Team12-FinalProject
+
 ## Course Structure
 
 - `/src`: source code for the ROS/MoveIt/LLM robotic construction system.

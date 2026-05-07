@@ -4,6 +4,10 @@ An AIR 5051 final project that connects large language model planning, visual pe
 
 > Course repository naming rule: publish this project as `AIR 5051 (2026)-Team12-FinalProject` and keep the repository public.
 
+Public GitHub repository:
+
+https://github.com/DownpourHF/AIR-5051-2026-Team12-FinalProject
+
 Instead of running a fixed pick-and-place script, the system accepts task descriptions such as:
 
 > Build a three-layer pyramid with red blocks on the bottom, blue blocks in the middle, and a green block on top.
